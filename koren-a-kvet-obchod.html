@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obchod — Kořen a květ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,1,300;9..144,1,400&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F2E8; --cream-2:#FBF8F0;
+    --sage:#7FA06A; --sage-btn:#5E7C4B; --sage-deep:#4F6B45;
+    --sage-soft:#E7ECDB; --sage-chip:#D7E0C4;
+    --terra:#D68A5E; --terra-deep:#BE6E42; --terra-btn:#C4703F;
+    --terra-soft:#F3E2D2; --terra-chip:#EBCFB8;
+    --honey:#D8A33E; --honey-dark:#A9772C;
+    --sand-soft:#F0E7D3;
+    --ink:#39402F; --ink-soft:#606A50;
+    --cream-txt:#F6F2E8; --cream-muted:#C4C9B4;
+    --line:#E2DECF; --footer:#353D2C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);
+    font-family:'Karla',system-ui,sans-serif;font-weight:400;line-height:1.7;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 30px}
+  .eyebrow{font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600}
+
+  nav{display:flex;align-items:center;justify-content:space-between;max-width:1140px;margin:0 auto;padding:24px 30px}
+  .logo{font-family:'Fraunces',serif;font-weight:400;font-size:1.42rem;color:var(--ink);
+    text-decoration:none;display:flex;align-items:center;gap:11px}
+  .logo .mark{width:17px;height:28px;flex:none}
+  .navlinks{display:flex;gap:32px;align-items:center}
+  .navlinks a{color:var(--ink-soft);text-decoration:none;font-size:.93rem;letter-spacing:.02em;transition:color .2s}
+  .navlinks a:hover{color:var(--terra-deep)}
+  .cart{position:relative;color:var(--ink);display:inline-flex}
+  .cart .badge{position:absolute;top:-8px;right:-9px;background:var(--terra-btn);color:#fff;
+    font-size:.68rem;font-weight:600;min-width:17px;height:17px;border-radius:9px;display:none;
+    align-items:center;justify-content:center;padding:0 4px}
+  .cart .badge.show{display:flex}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;color:var(--ink)}
+
+  .page-head{padding:34px 0 22px}
+  .crumb{font-size:.85rem;color:var(--ink-soft);margin-bottom:20px}
+  .crumb a{color:var(--ink-soft);text-decoration:none}.crumb a:hover{color:var(--terra-deep)}
+  .page-head .eyebrow{color:var(--terra-deep);margin-bottom:14px}
+  .page-head h1{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2.6rem,5.5vw,3.9rem);
+    line-height:1.02;letter-spacing:-.02em;margin-bottom:14px}
+  .page-head p{color:var(--ink-soft);max-width:52ch;font-size:1.08rem}
+
+  .shop-tabs{display:flex;flex-wrap:wrap;gap:8px;background:var(--cream-2);border:1px solid var(--line);
+    border-radius:100px;padding:6px;margin:8px 0 44px;width:fit-content;max-width:100%}
+  .tab{font-family:inherit;font-size:.95rem;font-weight:600;color:var(--ink-soft);cursor:pointer;
+    background:transparent;border:0;padding:11px 22px;border-radius:100px;transition:all .2s;white-space:nowrap}
+  .tab:hover{color:var(--ink)}
+  .tab.active{background:var(--sage-btn);color:var(--cream-txt)}
+  .tab[data-t="bach"].active{background:var(--terra-btn)}
+
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:4px}
+  .sec-head .kicker{display:inline-flex;align-items:center;gap:10px;font-family:'Fraunces',serif;
+    font-style:italic;font-size:1.15rem;color:var(--sage-deep);margin-bottom:6px}
+  .sec-head .kicker .dot{width:9px;height:9px;border-radius:50%;background:var(--sage)}
+  .sec-head h2{font-family:'Fraunces',serif;font-weight:500;font-size:2rem;letter-spacing:-.01em}
+  .sec-head .note{color:var(--ink-soft);font-size:.98rem;max-width:34ch;padding-bottom:6px}
+
+  .filters{display:flex;flex-wrap:wrap;gap:10px;padding:20px 0 34px}
+  .chip{font-family:inherit;font-size:.9rem;font-weight:500;color:var(--ink-soft);cursor:pointer;
+    background:transparent;border:1.5px solid var(--line);padding:9px 20px;border-radius:100px;transition:all .2s}
+  .chip:hover{border-color:var(--terra);color:var(--ink)}
+  .chip.active{background:var(--sage-btn);border-color:var(--sage-btn);color:var(--cream-txt)}
+
+  .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:26px}
+  .product{display:flex;flex-direction:column}
+  .p-img{border-radius:18px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;transition:transform .25s}
+  .product:hover .p-img{transform:translateY(-4px)}
+  .p-img svg{width:66%;height:66%}
+  .p-cat{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-deep);font-weight:600;margin-bottom:5px}
+  .p-name{font-family:'Fraunces',serif;font-weight:500;font-size:1.22rem;line-height:1.2;margin-bottom:4px}
+  .p-desc{font-size:.9rem;color:var(--ink-soft);margin-bottom:14px;flex:1}
+  .p-foot{display:flex;align-items:center;justify-content:space-between}
+  .p-price{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--ink)}
+  .add{display:inline-flex;align-items:center;gap:7px;background:var(--sage-btn);color:var(--cream-txt);
+    border:0;cursor:pointer;font-family:inherit;font-size:.86rem;font-weight:600;
+    padding:9px 15px;border-radius:100px;transition:filter .2s,transform .15s}
+  .add:hover{filter:brightness(1.08)}.add:active{transform:scale(.94)}
+  .add.done{background:var(--terra-btn)}
+
+  /* Anna section grid tints */
+  #grid-anna .product:nth-child(3n+1) .p-img{background:var(--sage-soft)}
+  #grid-anna .product:nth-child(3n+2) .p-img{background:var(--terra-soft)}
+  #grid-anna .product:nth-child(3n+3) .p-img{background:var(--sand-soft)}
+
+  /* Bach section — distinct band */
+  .bach-band{background:var(--sage-soft);margin-top:70px;padding:74px 0 88px;
+    border-top:1px solid #D8DEC9;border-bottom:1px solid #D8DEC9}
+  .bach-band .sec-head .kicker{color:var(--terra-deep)}
+  .bach-band .sec-head .kicker .dot{background:var(--terra)}
+  .bach-band .filters{padding-top:8px}
+  .bach-band .p-img{background:var(--cream-2)}
+  .bach-band .add{background:var(--terra-btn)}
+  .bach-band .chip.active{background:var(--terra-btn);border-color:var(--terra-btn)}
+  .bach-note{font-size:.85rem;color:var(--ink-soft);margin-top:34px;font-style:italic;opacity:.85}
+
+  footer{background:var(--footer);color:var(--cream-txt);padding:72px 0 46px}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;
+    padding-bottom:42px;border-bottom:1px solid rgba(246,242,232,.15)}
+  .foot-brand .logo{color:var(--cream-txt);font-size:1.55rem;margin-bottom:14px}
+  .foot-brand p{color:var(--cream-muted);font-weight:300;max-width:30ch;font-size:.95rem}
+  .foot-col h4{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--honey);font-weight:600;margin-bottom:16px}
+  .foot-col a,.foot-col span{display:block;color:var(--cream-muted);text-decoration:none;font-size:.93rem;font-weight:300;margin-bottom:10px;transition:color .2s}
+  .foot-col a:hover{color:var(--cream-txt)}
+  .foot-phone{font-family:'Fraunces',serif;font-size:1.35rem;color:var(--cream-txt)!important}
+  .foot-legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:26px;font-size:.82rem;color:var(--cream-muted);font-weight:300}
+  .foot-legal .links{display:flex;gap:22px;flex-wrap:wrap}
+  .foot-legal a{color:var(--cream-muted);text-decoration:none}.foot-legal a:hover{color:var(--cream-txt)}
+
+  @media (max-width:820px){.navlinks{display:none}.menu-btn{display:block}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.product:hover .p-img{transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-soap" viewBox="0 0 160 160">
+    <rect x="38" y="58" width="84" height="50" rx="12" fill="var(--c1)"/>
+    <rect x="38" y="58" width="84" height="50" rx="12" fill="none" stroke="var(--c2)" stroke-width="1.5"/>
+    <path d="M80 68C86 74 86 86 80 92C74 86 74 74 80 68Z" fill="var(--c3)"/>
+    <path d="M80 69V92" stroke="var(--c2)" stroke-width="1"/>
+  </symbol>
+  <symbol id="s-candle" viewBox="0 0 160 160">
+    <rect x="52" y="70" width="56" height="56" rx="8" fill="var(--c1)"/>
+    <rect x="52" y="70" width="56" height="56" rx="8" fill="none" stroke="var(--c2)" stroke-width="1.5"/>
+    <rect x="47" y="64" width="66" height="10" rx="4" fill="var(--c2)"/>
+    <path d="M80 64V52" stroke="#7A5C38" stroke-width="2" stroke-linecap="round"/>
+    <path d="M80 30C88 40 86 52 80 52C74 52 72 40 80 30Z" fill="#E9A73A"/>
+    <path d="M80 38C84 44 83 52 80 52C77 52 76 44 80 38Z" fill="#F6D66E"/>
+  </symbol>
+  <symbol id="s-salt" viewBox="0 0 160 160">
+    <rect x="46" y="58" width="68" height="12" rx="5" fill="var(--c2)"/>
+    <rect x="50" y="70" width="60" height="54" rx="11" fill="var(--c1)"/>
+    <rect x="50" y="70" width="60" height="54" rx="11" fill="none" stroke="var(--c2)" stroke-width="1.5"/>
+    <circle cx="66" cy="92" r="3.4" fill="var(--c3)"/><circle cx="80" cy="100" r="3.4" fill="var(--c3)"/>
+    <circle cx="94" cy="90" r="3.4" fill="var(--c3)"/><circle cx="74" cy="86" r="3" fill="var(--c3)"/>
+    <circle cx="90" cy="104" r="3" fill="var(--c3)"/><circle cx="62" cy="106" r="3" fill="var(--c3)"/>
+    <path d="M80 58C80 58 74 50 78 44C83 48 80 58 80 58Z" fill="#7FA06A"/>
+  </symbol>
+  <symbol id="s-bottle" viewBox="0 0 160 160">
+    <rect x="64" y="52" width="32" height="74" rx="7" fill="var(--c1)"/>
+    <rect x="64" y="52" width="32" height="74" rx="7" fill="none" stroke="var(--c2)" stroke-width="1.5"/>
+    <rect x="72" y="40" width="16" height="14" fill="var(--c2)"/>
+    <rect x="69" y="28" width="22" height="14" rx="4" fill="var(--c3)"/>
+    <rect x="68" y="80" width="24" height="30" rx="3" fill="#FBF8F0"/>
+    <path d="M80 88C83 91 83 97 80 100C77 97 77 91 80 88Z" fill="var(--c2)"/>
+  </symbol>
+  <symbol id="s-tin" viewBox="0 0 160 160">
+    <rect x="44" y="66" width="72" height="14" rx="6" fill="var(--c2)"/>
+    <rect x="48" y="80" width="64" height="42" rx="14" fill="var(--c1)"/>
+    <rect x="48" y="80" width="64" height="42" rx="14" fill="none" stroke="var(--c2)" stroke-width="1.5"/>
+    <path d="M80 90C86 96 86 108 80 114C74 108 74 96 80 90Z" fill="#FBF8F0" opacity="0.9"/>
+    <path d="M80 91V114" stroke="#FBF8F0" stroke-width="1"/>
+  </symbol>
+  <symbol id="s-dropper" viewBox="0 0 160 160">
+    <rect x="62" y="62" width="36" height="62" rx="8" fill="var(--c1)"/>
+    <rect x="62" y="62" width="36" height="62" rx="8" fill="none" stroke="var(--c2)" stroke-width="1.5"/>
+    <rect x="66" y="40" width="28" height="20" rx="6" fill="var(--c3)"/>
+    <circle cx="80" cy="36" r="4" fill="var(--c3)"/>
+    <rect x="67" y="84" width="26" height="28" rx="3" fill="#FBF8F0"/>
+    <path d="M80 92C83 95 83 101 80 104C77 101 77 95 80 92Z" fill="var(--c2)"/>
+  </symbol>
+</svg>
+
+<nav>
+  <a class="logo" href="koren-a-kvet.html">
+    <svg class="mark" viewBox="0 0 17 28" fill="none" aria-hidden="true">
+      <circle cx="8.5" cy="4.5" r="3.4" stroke="#D68A5E" stroke-width="1.1"/>
+      <path d="M8.5 8V20" stroke="#5E7C4B" stroke-width="1.1"/>
+      <path d="M8.5 13C8.5 13 5 12 4 14.5M8.5 13C8.5 13 12 12 13 14.5" stroke="#5E7C4B" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M8.5 20C8.5 20 6 22.5 5.5 26M8.5 20C8.5 20 11 22.5 11.5 26M8.5 20V27" stroke="#D8A33E" stroke-width="1.1" stroke-linecap="round"/>
+    </svg>
+    Kořen a květ
+  </a>
+  <div class="navlinks">
+    <a href="#">Obchod</a><a href="koren-a-kvet-pece.html">Péče</a><a href="koren-a-kvet.html#about">O nás</a><a href="koren-a-kvet.html#kontakt">Kontakt</a>
+    <a class="cart" href="#" aria-label="Košík">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L5 3H2"/></svg>
+      <span class="badge" id="cart-badge">0</span>
+    </a>
+  </div>
+  <button class="menu-btn" aria-label="Menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</nav>
+
+<div class="wrap">
+  <header class="page-head">
+    <p class="crumb"><a href="koren-a-kvet.html">Domů</a> &nbsp;/&nbsp; Obchod</p>
+    <p class="eyebrow">Kořen — obchod</p>
+    <h1>Vše, co roste ze země</h1>
+    <p>Ruční přírodní kosmetika, esence a byliny — tvořené v malém, po troškách, v našich dílnách.</p>
+  </header>
+
+  <div class="shop-tabs" role="tablist">
+    <button class="tab active" data-t="all">Vše</button>
+    <button class="tab" data-t="anna">Přírodní kosmetika · Anna</button>
+    <button class="tab" data-t="bach">Bachovy esence · Mikuláš</button>
+  </div>
+
+  <div id="sec-anna">
+  <div class="sec-head">
+    <div>
+      <p class="kicker"><span class="dot"></span>Anna</p>
+      <h2>Přírodní kosmetika a drogerie</h2>
+    </div>
+    <p class="note">Mýdla, svíčky, soli a esence — ručně od Anny.</p>
+  </div>
+
+  <div class="filters" id="filters-anna">
+    <button class="chip active" data-f="all">Vše</button>
+    <button class="chip" data-f="mydla">Mýdla</button>
+    <button class="chip" data-f="svicky">Svíčky</button>
+    <button class="chip" data-f="soli">Koupelové soli</button>
+    <button class="chip" data-f="esence">Vonné esence</button>
+    <button class="chip" data-f="pece">Tělová péče</button>
+  </div>
+
+  <section class="shop-grid" id="grid-anna" aria-label="Anniny produkty">
+    <article class="product" data-cat="mydla">
+      <div class="p-img"><svg style="--c1:#B3AAC0;--c2:#8E82A0;--c3:#9DB98A"><use href="#s-soap"/></svg></div>
+      <p class="p-cat">Mýdla</p><h3 class="p-name">Levandulové mýdlo</h3>
+      <p class="p-desc">Ruční mýdlo s levandulí</p>
+      <div class="p-foot"><span class="p-price">89 Kč</span><button class="add">Do košíku</button></div>
+    </article>
+    <article class="product" data-cat="mydla">
+      <div class="p-img"><svg style="--c1:#E3C069;--c2:#B8912F;--c3:#7FA06A"><use href="#s-soap"/></svg></div>
+      <p class="p-cat">Mýdla</p><h3 class="p-name">Medové mýdlo</h3>
+      <p class="p-desc">Ruční mýdlo s medem</p>
+      <div class="p-foot"><span class="p-price">89 Kč</span><button class="add">Do košíku</button></div>
+    </article>
+    <article class="product" data-cat="svicky">
+      <div class="p-img"><svg style="--c1:#9DB98A;--c2:#6E8C57;--c3:#fff"><use href="#s-candle"/></svg></div>
+      <p class="p-cat">Svíčky</p><h3 class="p-name">Svíčka „Klid"</h3>
+      <p class="p-desc">Sójový vosk, dřevité tóny</p>
+      <div class="p-foot"><span class="p-price">149 Kč</span><button class="add">Do košíku</button></div>
+    </article>
+    <article class="product" data-cat="svicky">
+      <div class="p-img"><svg style="--c1:#EAD3A6;--c2:#C6A65E;--c3:#fff"><use href="#s-candle"/></svg></div>
+      <p class="p-cat">Svíčky</p><h3 class="p-name">Svíčka „Ráno"</h3>
+      <p class="p-desc">Sójový vosk, svěží tóny</p>
+      <div class="p-foot"><span class="p-price">149 Kč</span><button class="add">Do košíku</button></div>
+    </article>
+    <article class="product" data-cat="soli">
+      <div class="p-img"><svg style="--c1:#E3AE86;--c2:#C4703F;--c3:#FBF3E6"><use href="#s-salt"/></svg></div>
+      <p class="p-cat">Koupelové soli</p><h3 class="p-name">Sůl s okvětními lístky</h3>
+      <p class="p-desc">Mořská sůl s růží</p>
+      <div class="p-foot"><span class="p-price">119 Kč</span><button class="add">Do košíku</button></div>
+    </article>
+    <article class="product" data-cat="soli">
+      <div class="p-img"><svg style="--c1:#AEC29B;--c2:#6E8C57;--c3:#F1F3E4"><use href="#s-salt"/></svg></div>
+      <p class="p-cat">Koupelové soli</p><h3 class="p-name">Sůl s levandulí</h3>
+      <p class="p-desc">Mořská sůl s levandulí</p>
+      <div class="p-foot"><span class="p-price">119 Kč</span><button class="add">Do košíku</button></div>
+    </article>
+    <article class="product" data-cat="esence">
+      <div class="p-img"><svg style="--c1:#7FA06A;--c2:#4F6B45;--c3:#C29A5E"><use href="#s-bottle"/></svg></div>
+      <p class="p-cat">Vonné esence</p><h3 class="p-name">Esence „Les"</h3>
+      <p class="p-desc">Přírodní vonná esence</p>
+      <div class="p-foot"><span class="p-price">179 Kč</span><button class="add">Do košíku</button></div>
+    </article>
+    <article class="product" data-cat="esence">
+      <div class="p-img"><svg style="--c1:#D8A33E;--c2:#A9772C;--c3:#7FA06A"><use href="#s-bottle"/></svg></div>
+      <p class="p-cat">Vonné esence</p><h3 class="p-name">Esence „Louka"</h3>
+      <p class="p-desc">Přírodní vonná esence</p>
+      <div class="p-foot"><span class="p-price">179 Kč</span><button class="add">Do košíku</button></div>
+    </article>
+    <article class="product" data-cat="pece">
+      <div class="p-img"><svg style="--c1:#D68A5E;--c2:#BE6E42;--c3:#fff"><use href="#s-tin"/></svg></div>
+      <p class="p-cat">Tělová péče</p><h3 class="p-name">Tělové máslo po opalování</h3>
+      <p class="p-desc">Vyživující máslo pro pokožku po slunění</p>
+      <div class="p-foot"><span class="p-price">169 Kč</span><button class="add">Do košíku</button></div>
+    </article>
+    <article class="product" data-cat="pece">
+      <div class="p-img"><svg style="--c1:#9DB98A;--c2:#5E7C4B;--c3:#fff"><use href="#s-tin"/></svg></div>
+      <p class="p-cat">Tělová péče</p><h3 class="p-name">Bylinný balzám</h3>
+      <p class="p-desc">Zklidňující balzám na ruce</p>
+      <div class="p-foot"><span class="p-price">139 Kč</span><button class="add">Do košíku</button></div>
+    </article>
+  </section>
+  </div>
+</div>
+
+<section class="bach-band" id="sec-bach">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker"><span class="dot"></span>Mikuláš</p>
+        <h2>Bachovy květové esence</h2>
+      </div>
+      <p class="note">Ručně připravované květové esence dle původní metody dr. Edwarda Bacha.</p>
+    </div>
+    <div class="shop-grid" id="grid-bach" style="margin-top:34px" aria-label="Bachovy esence">
+      <article class="product">
+        <div class="p-img"><svg style="--c1:#D8A33E;--c2:#A9772C;--c3:#D8A33E"><use href="#s-dropper"/></svg></div>
+        <p class="p-cat">Květová esence</p><h3 class="p-name">Esence „Klid"</h3>
+        <p class="p-desc">Květová esence dle dr. Bacha</p>
+        <div class="p-foot"><span class="p-price">219 Kč</span><button class="add">Do košíku</button></div>
+      </article>
+      <article class="product">
+        <div class="p-img"><svg style="--c1:#D68A5E;--c2:#BE6E42;--c3:#D68A5E"><use href="#s-dropper"/></svg></div>
+        <p class="p-cat">Květová esence</p><h3 class="p-name">Esence „Odvaha"</h3>
+        <p class="p-desc">Květová esence dle dr. Bacha</p>
+        <div class="p-foot"><span class="p-price">219 Kč</span><button class="add">Do košíku</button></div>
+      </article>
+      <article class="product">
+        <div class="p-img"><svg style="--c1:#7FA06A;--c2:#4F6B45;--c3:#7FA06A"><use href="#s-dropper"/></svg></div>
+        <p class="p-cat">Květová esence</p><h3 class="p-name">Esence „Rovnováha"</h3>
+        <p class="p-desc">Květová esence dle dr. Bacha</p>
+        <div class="p-foot"><span class="p-price">219 Kč</span><button class="add">Do košíku</button></div>
+      </article>
+      <article class="product">
+        <div class="p-img"><svg style="--c1:#B3AAC0;--c2:#8E82A0;--c3:#B3AAC0"><use href="#s-dropper"/></svg></div>
+        <p class="p-cat">Květová esence</p><h3 class="p-name">Esence „Naděje"</h3>
+        <p class="p-desc">Květová esence dle dr. Bacha</p>
+        <div class="p-foot"><span class="p-price">219 Kč</span><button class="add">Do košíku</button></div>
+      </article>
+      <article class="product">
+        <div class="p-img"><svg style="--c1:#C9A04A;--c2:#96702A;--c3:#C9A04A"><use href="#s-dropper"/></svg></div>
+        <p class="p-cat">Květová esence</p><h3 class="p-name">Esence „Soustředění"</h3>
+        <p class="p-desc">Květová esence dle dr. Bacha</p>
+        <div class="p-foot"><span class="p-price">219 Kč</span><button class="add">Do košíku</button></div>
+      </article>
+      <article class="product">
+        <div class="p-img"><svg style="--c1:#93AE80;--c2:#5E7C4B;--c3:#93AE80"><use href="#s-dropper"/></svg></div>
+        <p class="p-cat">Květová esence</p><h3 class="p-name">Esence „Uvolnění"</h3>
+        <p class="p-desc">Květová esence dle dr. Bacha</p>
+        <div class="p-foot"><span class="p-price">219 Kč</span><button class="add">Do košíku</button></div>
+      </article>
+    </div>
+    <p class="bach-note">Květové esence jsou doplňkový přírodní přípravek. Nejsou léčivem a nenahrazují lékařskou péči.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo">Kořen a květ</span>
+        <p>Přírodní péče Sýkorových — kosmetika, esence a jemná terapie.</p>
+      </div>
+      <div class="foot-col"><h4>Obchod</h4>
+        <a href="#">Anniny produkty</a><a href="#">Bachovy esence</a><a href="#">Doprava a platba</a></div>
+      <div class="foot-col"><h4>Péče</h4>
+        <a href="#">Psychosomatická poradna</a><a href="#">Bachová terapie</a><a href="koren-a-kvet.html#about">O nás</a></div>
+      <div class="foot-col"><h4>Kontakt</h4>
+        <a class="foot-phone" href="tel:+420000000000">+420 000 000 000</a>
+        <span>Volejte pro domluvení setkání</span></div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Kořen a květ</span>
+      <div class="links">
+        <a href="#">Obchodní podmínky</a><a href="#">Ochrana osobních údajů</a>
+        <a href="#">Reklamační řád</a><a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const chips=document.querySelectorAll('#filters-anna .chip');
+  const annaProducts=document.querySelectorAll('#grid-anna .product');
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    document.querySelector('#filters-anna .chip.active').classList.remove('active');
+    c.classList.add('active');
+    const f=c.dataset.f;
+    annaProducts.forEach(p=>{p.style.display=(f==='all'||p.dataset.cat===f)?'':'none'});
+  }));
+
+  const tabs=document.querySelectorAll('.tab');
+  const secAnna=document.getElementById('sec-anna');
+  const secBach=document.getElementById('sec-bach');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    document.querySelector('.tab.active').classList.remove('active');
+    t.classList.add('active');
+    const v=t.dataset.t;
+    secAnna.style.display=(v==='all'||v==='anna')?'':'none';
+    secBach.style.display=(v==='all'||v==='bach')?'':'none';
+    secBach.style.marginTop=(v==='bach')?'10px':'';
+  }));
+
+  let count=0;
+  const badge=document.getElementById('cart-badge');
+  document.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>{
+    count++;badge.textContent=count;badge.classList.add('show');
+    const t=btn.textContent;btn.textContent='Přidáno';btn.classList.add('done');
+    setTimeout(()=>{btn.textContent=t;btn.classList.remove('done')},1100);
+  }));
+</script>
+</body>
+</html>

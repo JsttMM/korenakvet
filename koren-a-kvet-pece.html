@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Péče a terapie — Kořen a květ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,1,300;9..144,1,400&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F2E8; --cream-2:#FBF8F0;
+    --sage:#7FA06A; --sage-btn:#5E7C4B; --sage-deep:#4F6B45;
+    --sage-soft:#E7ECDB; --sage-chip:#D7E0C4;
+    --terra:#D68A5E; --terra-deep:#BE6E42; --terra-btn:#C4703F;
+    --terra-soft:#F3E2D2; --terra-chip:#EBCFB8;
+    --honey:#D8A33E; --honey-dark:#A9772C;
+    --sand-soft:#F0E7D3;
+    --ink:#39402F; --ink-soft:#606A50;
+    --cream-txt:#F6F2E8; --cream-muted:#C4C9B4;
+    --line:#E2DECF; --footer:#353D2C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:'Karla',system-ui,sans-serif;
+    font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 30px}
+  .eyebrow{font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600}
+
+  nav{display:flex;align-items:center;justify-content:space-between;max-width:1140px;margin:0 auto;padding:24px 30px}
+  .logo{font-family:'Fraunces',serif;font-weight:400;font-size:1.42rem;color:var(--ink);
+    text-decoration:none;display:flex;align-items:center;gap:11px}
+  .logo .mark{width:17px;height:28px;flex:none}
+  .navlinks{display:flex;gap:32px;align-items:center}
+  .navlinks a{color:var(--ink-soft);text-decoration:none;font-size:.93rem;letter-spacing:.02em;transition:color .2s}
+  .navlinks a:hover{color:var(--terra-deep)}
+  .cart{color:var(--ink);display:inline-flex}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;color:var(--ink)}
+
+  .page-head{text-align:center;padding:46px 0 40px;max-width:640px;margin:0 auto}
+  .page-head .eyebrow{color:var(--terra-deep);margin-bottom:18px}
+  .page-head h1{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2.7rem,6vw,4.2rem);
+    line-height:1.02;letter-spacing:-.02em;margin-bottom:18px}
+  .page-head p{color:var(--ink-soft);font-size:1.12rem;font-weight:300}
+
+  .svc{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center;padding:50px 0}
+  .svc.rev .panel{order:2}
+  .panel{border-radius:26px;aspect-ratio:1/.92;display:flex;align-items:center;justify-content:center}
+  .panel.g{background:var(--sage-soft)} .panel.t{background:var(--terra-soft)}
+  .panel svg{width:66%;height:66%}
+  .svc .kicker{display:inline-flex;align-items:center;gap:9px;font-family:'Fraunces',serif;
+    font-style:italic;font-size:1.15rem;margin-bottom:12px}
+  .svc .kicker .dot{width:9px;height:9px;border-radius:50%}
+  .svc.g-txt .kicker{color:var(--sage-deep)} .svc.g-txt .kicker .dot{background:var(--sage)}
+  .svc.t-txt .kicker{color:var(--terra-deep)} .svc.t-txt .kicker .dot{background:var(--terra)}
+  .svc h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(1.9rem,3.6vw,2.5rem);
+    line-height:1.08;letter-spacing:-.01em;margin-bottom:18px}
+  .svc p.d{color:var(--ink-soft);margin-bottom:22px;max-width:46ch}
+  .plist{list-style:none;margin-bottom:26px;display:flex;flex-direction:column;gap:10px}
+  .plist li{display:flex;align-items:flex-start;gap:11px;color:var(--ink-soft);font-size:.98rem}
+  .plist li svg{width:18px;height:18px;flex:none;margin-top:3px}
+  .g-txt .plist li svg{color:var(--sage-deep)} .t-txt .plist li svg{color:var(--terra-deep)}
+  .steps{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:26px}
+  .step{display:flex;gap:12px;align-items:flex-start;max-width:150px}
+  .step .n{width:28px;height:28px;border-radius:50%;background:var(--terra-btn);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem;flex:none}
+  .step p{font-size:.9rem;color:var(--ink-soft);line-height:1.5}
+  .step p b{color:var(--ink);font-weight:600;display:block}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .meta span{font-size:.82rem;padding:6px 14px;border-radius:100px;color:var(--ink)}
+  .g-txt .meta span{background:var(--sage-chip)} .t-txt .meta span{background:var(--terra-chip)}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:1rem;font-weight:600;
+    padding:14px 28px;border-radius:100px;color:var(--cream-txt);transition:filter .2s}
+  .g-txt .btn{background:var(--sage-btn)} .t-txt .btn{background:var(--terra-btn)}
+  .btn:hover{filter:brightness(1.08)}
+  .btn-link{text-decoration:none;font-weight:600;font-size:.98rem;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+  .g-txt .btn-link{color:var(--sage-deep)} .t-txt .btn-link{color:var(--terra-deep)}
+
+  .contact-band{background:var(--sage-soft);text-align:center;padding:80px 0;margin-top:40px}
+  .contact-band .flower{width:48px;height:48px;margin:0 auto 20px;display:block}
+  .contact-band h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.9rem,4vw,2.6rem);
+    letter-spacing:-.01em;margin-bottom:14px}
+  .contact-band p{color:var(--ink-soft);max-width:44ch;margin:0 auto 24px}
+  .contact-band .phone{font-family:'Fraunces',serif;font-size:2rem;color:var(--ink);text-decoration:none;
+    display:inline-block;border-bottom:2px solid var(--terra);padding-bottom:4px}
+  .disclaimer{text-align:center;font-size:.85rem;color:var(--ink-soft);font-style:italic;opacity:.85;
+    max-width:60ch;margin:36px auto 0;padding:0 30px}
+
+  footer{background:var(--footer);color:var(--cream-txt);padding:72px 0 46px;margin-top:0}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;padding-bottom:42px;border-bottom:1px solid rgba(246,242,232,.15)}
+  .foot-brand .logo{color:var(--cream-txt);font-size:1.55rem;margin-bottom:14px}
+  .foot-brand p{color:var(--cream-muted);font-weight:300;max-width:30ch;font-size:.95rem}
+  .foot-col h4{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--honey);font-weight:600;margin-bottom:16px}
+  .foot-col a,.foot-col span{display:block;color:var(--cream-muted);text-decoration:none;font-size:.93rem;font-weight:300;margin-bottom:10px;transition:color .2s}
+  .foot-col a:hover{color:var(--cream-txt)}
+  .foot-phone{font-family:'Fraunces',serif;font-size:1.35rem;color:var(--cream-txt)!important}
+  .foot-legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:26px;font-size:.82rem;color:var(--cream-muted);font-weight:300}
+  .foot-legal .links{display:flex;gap:22px;flex-wrap:wrap}
+  .foot-legal a{color:var(--cream-muted);text-decoration:none}.foot-legal a:hover{color:var(--cream-txt)}
+
+  @media (max-width:860px){
+    .svc{grid-template-columns:1fr;gap:28px}
+    .svc.rev .panel{order:0}
+    .panel{max-width:420px;margin:0 auto}
+    .navlinks{display:none}.menu-btn{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav>
+  <a class="logo" href="koren-a-kvet.html">
+    <svg class="mark" viewBox="0 0 17 28" fill="none" aria-hidden="true">
+      <circle cx="8.5" cy="4.5" r="3.4" stroke="#D68A5E" stroke-width="1.1"/>
+      <path d="M8.5 8V20" stroke="#5E7C4B" stroke-width="1.1"/>
+      <path d="M8.5 13C8.5 13 5 12 4 14.5M8.5 13C8.5 13 12 12 13 14.5" stroke="#5E7C4B" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M8.5 20C8.5 20 6 22.5 5.5 26M8.5 20C8.5 20 11 22.5 11.5 26M8.5 20V27" stroke="#D8A33E" stroke-width="1.1" stroke-linecap="round"/>
+    </svg>
+    Kořen a květ
+  </a>
+  <div class="navlinks">
+    <a href="koren-a-kvet-obchod.html">Obchod</a><a href="koren-a-kvet-pece.html">Péče</a><a href="koren-a-kvet.html#about">O nás</a><a href="#kontakt">Kontakt</a>
+    <a class="cart" href="koren-a-kvet-obchod.html" aria-label="Košík">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L5 3H2"/></svg>
+    </a>
+  </div>
+  <button class="menu-btn" aria-label="Menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</nav>
+
+<header class="page-head">
+  <p class="eyebrow">Květ — péče</p>
+  <h1>Co v člověku rozkvétá</h1>
+  <p>Klidný, osobní prostor pro rozhovor a hledání rovnováhy. Nespěcháme — každé setkání je jen o vás.</p>
+</header>
+
+<div class="wrap">
+
+  <section class="svc g-txt" aria-label="Psychosomatická poradna">
+    <div class="panel g">
+      <svg viewBox="0 0 240 240" fill="none" aria-label="Ilustrace květiny">
+        <path d="M120 214C120 168 120 132 120 96" stroke="#5E7C4B" stroke-width="3" stroke-linecap="round"/>
+        <path d="M120 150C120 150 96 144 88 162C112 168 120 150 120 150Z" fill="#9DB98A"/>
+        <path d="M120 132C120 132 144 126 152 144C128 150 120 132 120 132Z" fill="#7FA06A"/>
+        <g>
+          <ellipse cx="120" cy="60" rx="8" ry="22" fill="#F1E7CF" stroke="#D8A33E" stroke-width="0.8"/>
+          <ellipse cx="120" cy="60" rx="8" ry="22" transform="rotate(45 120 84)" fill="#F1E7CF" stroke="#D8A33E" stroke-width="0.8"/>
+          <ellipse cx="120" cy="60" rx="8" ry="22" transform="rotate(90 120 84)" fill="#F1E7CF" stroke="#D8A33E" stroke-width="0.8"/>
+          <ellipse cx="120" cy="60" rx="8" ry="22" transform="rotate(135 120 84)" fill="#F1E7CF" stroke="#D8A33E" stroke-width="0.8"/>
+          <ellipse cx="120" cy="60" rx="8" ry="22" transform="rotate(180 120 84)" fill="#F1E7CF" stroke="#D8A33E" stroke-width="0.8"/>
+          <ellipse cx="120" cy="60" rx="8" ry="22" transform="rotate(225 120 84)" fill="#F1E7CF" stroke="#D8A33E" stroke-width="0.8"/>
+          <ellipse cx="120" cy="60" rx="8" ry="22" transform="rotate(270 120 84)" fill="#F1E7CF" stroke="#D8A33E" stroke-width="0.8"/>
+          <ellipse cx="120" cy="60" rx="8" ry="22" transform="rotate(315 120 84)" fill="#F1E7CF" stroke="#D8A33E" stroke-width="0.8"/>
+        </g>
+        <circle cx="120" cy="84" r="16" fill="#D8A33E"/>
+        <circle cx="120" cy="84" r="16" fill="none" stroke="#A9772C" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="txt">
+      <p class="kicker"><span class="dot"></span>Anna Sýkorová</p>
+      <h2>Psychosomatická poradna</h2>
+      <p class="d">Klidný prostor pro rozhovor o tom, jak spolu souvisí tělo a to, co prožíváme. Společně hledáme souvislosti a cestu k větší rovnováze. Nejde o lékařskou ani psychoterapeutickou péči — je to provázení a podpora.</p>
+      <ul class="plist">
+        <li><svg><use href="#i-check"/></svg>Prostor se zastavit a v klidu pojmenovat, co se děje</li>
+        <li><svg><use href="#i-check"/></svg>Podpora v náročném životním období</li>
+        <li><svg><use href="#i-check"/></svg>Hledání souvislostí mezi tělem a prožíváním</li>
+      </ul>
+      <div class="meta"><span>60–90 minut</span><span>Osobně i po telefonu</span><span>Pardubicko</span></div>
+      <div class="cta-row">
+        <a class="btn" href="#kontakt">Domluvit setkání</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc rev t-txt" aria-label="Bachová květová terapie">
+    <div class="panel t">
+      <svg viewBox="0 0 240 240" fill="none" aria-label="Ilustrace lahvičky s esencí">
+        <path d="M172 150C176 122 170 104 174 84" stroke="#5E7C4B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <g>
+          <ellipse cx="174" cy="66" rx="6" ry="14" fill="#E7B48C"/>
+          <ellipse cx="174" cy="66" rx="6" ry="14" transform="rotate(60 174 80)" fill="#E7B48C"/>
+          <ellipse cx="174" cy="66" rx="6" ry="14" transform="rotate(120 174 80)" fill="#E7B48C"/>
+          <ellipse cx="174" cy="66" rx="6" ry="14" transform="rotate(180 174 80)" fill="#E7B48C"/>
+          <ellipse cx="174" cy="66" rx="6" ry="14" transform="rotate(240 174 80)" fill="#E7B48C"/>
+          <ellipse cx="174" cy="66" rx="6" ry="14" transform="rotate(300 174 80)" fill="#E7B48C"/>
+        </g>
+        <circle cx="174" cy="80" r="10" fill="#D8A33E"/>
+        <rect x="66" y="98" width="60" height="96" rx="12" fill="#D8A33E"/>
+        <rect x="66" y="98" width="60" height="96" rx="12" fill="none" stroke="#A9772C" stroke-width="1.4"/>
+        <rect x="74" y="108" width="10" height="76" rx="5" fill="#E7BC63" opacity="0.7"/>
+        <rect x="76" y="132" width="40" height="42" rx="4" fill="#FBF8F0"/>
+        <path d="M96 142C100 147 100 155 96 160C92 155 92 147 96 142Z" fill="#BE6E42"/>
+        <rect x="86" y="76" width="20" height="22" fill="#A9772C"/>
+        <rect x="80" y="54" width="32" height="24" rx="7" fill="#D68A5E"/>
+        <circle cx="96" cy="50" r="4.5" fill="#D68A5E"/>
+      </svg>
+    </div>
+    <div class="txt">
+      <p class="kicker"><span class="dot"></span>Mikuláš Sýkora</p>
+      <h2>Bachová květová terapie</h2>
+      <p class="d">Terapie pracuje s esencemi připravenými z květů podle původní metody dr. Edwarda Bacha. Při setkání si spolu povídáme o tom, jak se právě máte, a podle toho vybereme a namícháme směs esencí na míru. Cílem je jemná podpora emoční rovnováhy.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><p><b>Rozhovor</b>Povídání o tom, jak se cítíte</p></div>
+        <div class="step"><span class="n">2</span><p><b>Výběr</b>Společně vybereme vhodné esence</p></div>
+        <div class="step"><span class="n">3</span><p><b>Směs</b>Namíchání lahvičky na míru</p></div>
+      </div>
+      <div class="meta"><span>cca 60 minut</span><span>Osobně i po telefonu</span></div>
+      <div class="cta-row">
+        <a class="btn" href="#kontakt">Domluvit setkání</a>
+        <a class="btn-link" href="koren-a-kvet-obchod.html">Prohlédnout esence v obchodě</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<section class="contact-band" id="kontakt">
+  <svg class="flower" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+    <g>
+      <ellipse cx="30" cy="15" rx="5.5" ry="12" fill="#E0A578"/>
+      <ellipse cx="30" cy="15" rx="5.5" ry="12" transform="rotate(45 30 30)" fill="#E0A578"/>
+      <ellipse cx="30" cy="15" rx="5.5" ry="12" transform="rotate(90 30 30)" fill="#E0A578"/>
+      <ellipse cx="30" cy="15" rx="5.5" ry="12" transform="rotate(135 30 30)" fill="#E0A578"/>
+      <ellipse cx="30" cy="15" rx="5.5" ry="12" transform="rotate(180 30 30)" fill="#E0A578"/>
+      <ellipse cx="30" cy="15" rx="5.5" ry="12" transform="rotate(225 30 30)" fill="#E0A578"/>
+      <ellipse cx="30" cy="15" rx="5.5" ry="12" transform="rotate(270 30 30)" fill="#E0A578"/>
+      <ellipse cx="30" cy="15" rx="5.5" ry="12" transform="rotate(315 30 30)" fill="#E0A578"/>
+    </g>
+    <circle cx="30" cy="30" r="9" fill="#D8A33E"/>
+  </svg>
+  <h2>Domluvme si setkání</h2>
+  <p>Setkání si domlouváme osobně, telefonicky. Rádi si s vámi nejdřív v klidu popovídáme o tom, co potřebujete.</p>
+  <a class="phone" href="tel:+420000000000">+420 000 000 000</a>
+  <p class="disclaimer">Poradenství a květová terapie jsou přírodní, doplňkové služby zaměřené na podporu pohody a rovnováhy. Nejsou zdravotní službou ani léčbou a nenahrazují péči lékaře.</p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo">Kořen a květ</span>
+        <p>Přírodní péče Sýkorových — kosmetika, esence a jemná terapie.</p>
+      </div>
+      <div class="foot-col"><h4>Obchod</h4>
+        <a href="koren-a-kvet-obchod.html">Anniny produkty</a><a href="koren-a-kvet-obchod.html">Bachovy esence</a><a href="#">Doprava a platba</a></div>
+      <div class="foot-col"><h4>Péče</h4>
+        <a href="koren-a-kvet-pece.html">Psychosomatická poradna</a><a href="koren-a-kvet-pece.html">Bachová terapie</a><a href="koren-a-kvet.html#about">O nás</a></div>
+      <div class="foot-col"><h4>Kontakt</h4>
+        <a class="foot-phone" href="tel:+420000000000">+420 000 000 000</a>
+        <span>Volejte pro domluvení setkání</span></div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Kořen a květ</span>
+      <div class="links">
+        <a href="#">Obchodní podmínky</a><a href="#">Ochrana osobních údajů</a>
+        <a href="#">Reklamační řád</a><a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
